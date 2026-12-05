@@ -48,7 +48,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
 }
 
@@ -605,14 +605,25 @@ section {
 }
 
 .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.will-animate {
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.reveal.active {
+.reveal.will-animate.active {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Fallback: if JS doesn't load, content stays visible */
+noscript .reveal {
+    opacity: 1 !important;
+    transform: none !important;
 }
 
 /* Responsive */
@@ -643,6 +654,14 @@ section {
 }
 
 @media (max-width: 768px) {
+    body {
+        cursor: auto;
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+
     .site-header {
         padding: 20px 30px;
     }
