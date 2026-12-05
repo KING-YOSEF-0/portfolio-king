@@ -70,56 +70,6 @@ document.addEventListener('mousemove', (e) => {
     mouse.y = e.clientY;
 });
 
-// Typing Effect
-const typingText = document.getElementById('typingText');
-const typingWords = ['Web Developer', 'AI Builder', 'Claude Code Expert'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function type() {
-    if (!typingText) return;
-    const currentWord = typingWords[wordIndex];
-    if (isDeleting) {
-        typingText.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingText.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
-    }
-    let typeSpeed = isDeleting ? 50 : 100;
-    if (!isDeleting && charIndex === currentWord.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % typingWords.length;
-        typeSpeed = 500;
-    }
-    setTimeout(type, typeSpeed);
-}
-setTimeout(type, 1000);
-
-// Stats Counter
-function animateCounter(element, target, duration) {
-    let start = 0;
-    const increment = target / (duration / 16);
-    const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
-            element.textContent = target;
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(start);
-        }
-    }, 16);
-}
-
-document.querySelectorAll('.stat-num').forEach(el => {
-    const target = parseInt(el.getAttribute('data-target'));
-    setTimeout(() => animateCounter(el, target, 2000), 500);
-});
-
 // Skill Bars - animate on load
 function animateSkillBars() {
     document.querySelectorAll('.skill-bar-fill').forEach(bar => {
@@ -243,26 +193,8 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
-// 3D Card tilt
-const card = document.querySelector('.hero-3d-card');
-if (card) {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    });
-}
-
 // Glitch effect on title
-const glitchTitle = document.querySelector('.glitch-title');
+const glitchTitle = document.querySelector('.hero-title');
 if (glitchTitle) {
     setInterval(() => {
         if (Math.random() > 0.95) {
