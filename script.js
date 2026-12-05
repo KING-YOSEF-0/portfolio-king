@@ -89,33 +89,8 @@ document.addEventListener('mousemove', (e) => {
     cursorGlow.style.top = e.clientY + 'px';
 });
 
-// Scroll Reveal - only ADD animation, never HIDE content
-const revealElements = document.querySelectorAll('section, .skill-card, .project-card');
-
-// First mark elements for animation (but keep visible by default)
-revealElements.forEach(el => {
-    el.classList.add('reveal', 'will-animate');
-});
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        }
-    });
-}, { threshold: 0.1 });
-
-// Observe after a small delay to ensure DOM is ready
-setTimeout(() => {
-    revealElements.forEach(el => observer.observe(el));
-}, 100);
-
-// Fallback: if JS fails or takes too long, show all content
-setTimeout(() => {
-    document.querySelectorAll('.will-animate').forEach(el => {
-        el.classList.add('active');
-    });
-}, 500);
+// SCROLL REVEAL COMPLETELY DISABLED - content must be static and visible immediately
+// All IntersectionObserver and reveal animation code removed per bug fix
 
 // Smooth scroll for nav links
 document.querySelectorAll('.nav-links a').forEach(link => {
@@ -149,14 +124,7 @@ if (form) {
     });
 }
 
-// Parallax effect on scroll
-window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        hero.style.transform = `translateY(${scrollY * 0.3}px)`;
-    }
-});
+// Parallax effect DISABLED - content must be static
 
 // 3D Card tilt effect
 const card = document.querySelector('.hero-3d-card');

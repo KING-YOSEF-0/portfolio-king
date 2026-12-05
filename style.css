@@ -25,6 +25,7 @@ body {
     background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
+    overflow-y: auto;
     cursor: none;
 }
 
@@ -604,26 +605,27 @@ section {
     100% { background-position: 200% center; }
 }
 
-.reveal {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.reveal.will-animate {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.will-animate.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Fallback: if JS doesn't load, content stays visible */
-noscript .reveal {
+/* ALL REVEAL ANIMATIONS DISABLED - content must be static and visible immediately */
+.reveal,
+.reveal.will-animate,
+.reveal.active,
+.will-animate,
+.will-animate.active {
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
+}
+
+/* Force all sections static */
+section,
+.hero,
+.about,
+.skills,
+.projects,
+.contact {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
 }
 
 /* Responsive */
