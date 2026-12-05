@@ -139,6 +139,7 @@ body.light .site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 40px;
     padding: 140px 60px 60px;
     position: relative;
     z-index: 1;
@@ -146,6 +147,7 @@ body.light .site-header {
 
 .hero-content {
     max-width: 60%;
+    z-index: 2;
 }
 
 .badge {
@@ -157,20 +159,23 @@ body.light .site-header {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2px;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
     border-radius: 2px;
 }
 
 .glitch-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(60px, 10vw, 140px);
+    font-size: clamp(3rem, 8vw, 6rem);
     font-weight: 800;
-    line-height: 0.9;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: visible;
+    max-width: 100%;
     background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
 }
 
@@ -264,6 +269,7 @@ body.light .site-header {
     perspective: 1000px;
     width: 380px;
     height: 240px;
+    z-index: 1;
 }
 
 .card-inner {
@@ -590,7 +596,10 @@ section {
 
 .project-image {
     height: 180px;
-    background: linear-gradient(135deg, var(--surface-light) 0%, var(--surface) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
 }
 
 .grad-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
@@ -884,8 +893,7 @@ section {
 }
 
 .footer-socials a {
-    width: 40px;
-    height: 40px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -981,7 +989,8 @@ section {
     }
 
     .glitch-title {
-        font-size: 50px;
+        font-size: 40px;
+        white-space: normal;
     }
 
     .hero-cta {
