@@ -130,4 +130,48 @@ document.querySelectorAll('.nav-links a').forEach(link => {
     });
 });
 
+// 3D Card tilt effect - subtle, doesn't hide content
+const card = document.querySelector('.hero-3d-card');
+if (card) {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    });
+}
+
+// Performance monitoring
+if (window.performance && window.performance.timing) {
+    window.addEventListener('load', function() {
+        var loadTime = window.performance.timing.loadEventEnd - window.performance.timing.navigationStart;
+        console.log('KING_YOSEF_ Portfolio :: System Online :: Load Time: ' + loadTime + 'ms');
+    });
+}
+
+// Accessibility: keyboard navigation support
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        // Close any open modals or overlays
+        document.querySelectorAll('.modal.active').forEach(modal => {
+            modal.classList.remove('active');
+        });
+    }
+});
+
+// Touch device detection for mobile optimizations
+const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+if (isTouchDevice) {
+    document.body.classList.add('touch-device');
+}
+
 console.log('KING_YOSEF_ Portfolio :: System Online :: Mouse Visible');
